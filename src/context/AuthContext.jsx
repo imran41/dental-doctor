@@ -9,8 +9,8 @@ import {
 
 const AuthContext = createContext(null);
 
-export const DEMO_ADMIN_EMAIL = 'admin@clinic.com';
-export const DEMO_ADMIN_PASSWORD = 'admin123';
+export const DEMO_ADMIN_EMAIL = 'darbhangadentalclinic@gmail.com';
+export const DEMO_ADMIN_PASSWORD = 'Bhawesh@3206';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -51,6 +51,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
+    if (isBackendConfigured()) {
+      const res = await api.auth.login(email.trim().toLowerCase(), password);
+      setAuthSession(res.token, res.user);
+      setUser(res.user);
+      return res.user;
+    }
+
     if (
       email.trim().toLowerCase() === DEMO_ADMIN_EMAIL &&
       password === DEMO_ADMIN_PASSWORD
@@ -60,7 +67,7 @@ export function AuthProvider({ children }) {
       setUser(demoUser);
       return demoUser;
     }
-    throw new Error(`Invalid credentials. Use ${DEMO_ADMIN_EMAIL} / ${DEMO_ADMIN_PASSWORD}`);
+    throw new Error('Invalid email or password.');
   };
 
   const logout = async () => {
@@ -94,7 +101,7 @@ export function AuthProvider({ children }) {
       value={{
         user,
         loading,
-        isDemoMode: true,
+        isDemoMode: !isBackendConfigured(),
         login,
         logout,
         forgotPassword,

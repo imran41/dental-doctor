@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Eye, EyeOff, Stethoscope, AlertCircle, Info } from 'lucide-react';
-import { useAuth, DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD } from '../../context/AuthContext';
+import { Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { Spinner } from '../../components/ui/Spinner';
 
 export function LoginPage() {
@@ -10,7 +10,7 @@ export function LoginPage() {
   const [showPwd,  setShowPwd]  = useState(false);
   const [loading,  setLoading]  = useState(false);
   const [error,    setError]    = useState('');
-  const { login, isDemoMode } = useAuth();
+  const { login } = useAuth();
   const navigate  = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -26,12 +26,6 @@ export function LoginPage() {
     setLoading(false);
   };
 
-  const fillDemo = () => {
-    setEmail(DEMO_ADMIN_EMAIL);
-    setPassword(DEMO_ADMIN_PASSWORD);
-    setError('');
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#eefbf8] via-white to-[#f0f3bd]/40 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
@@ -43,21 +37,6 @@ export function LoginPage() {
         </div>
 
         <div className="card p-8">
-          {isDemoMode && (
-            <div className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-xl mb-6">
-              <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-              <div className="text-xs text-blue-800 space-y-1 flex-1">
-                <p className="font-semibold">Demo Mode (No Apps Script URL configured)</p>
-                <p>Email: <code className="bg-blue-100 px-1 rounded">{DEMO_ADMIN_EMAIL}</code></p>
-                <p>Password: <code className="bg-blue-100 px-1 rounded">{DEMO_ADMIN_PASSWORD}</code></p>
-                <button type="button" onClick={fillDemo}
-                  className="text-blue-700 font-semibold underline hover:text-blue-900 mt-1 inline-block">
-                  Auto-fill demo credentials
-                </button>
-              </div>
-            </div>
-          )}
-
           {error && (
             <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-xl mb-6">
               <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
