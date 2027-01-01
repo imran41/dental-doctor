@@ -56,11 +56,19 @@ function getAllRows(sheetName) {
   });
 }
 
+/** Prevent Google Sheets from interpreting strings starting with + or = as formulas */
+function safeCellValue_(val) {
+  if (typeof val === 'string' && /^[+=]/.test(val)) {
+    return "'" + val;
+  }
+  return val;
+}
+
 /** Append a row using an object (keys must match header row) */
 function appendRow(sheetName, obj) {
   const sheet   = getSheet(sheetName);
   const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  const row     = headers.map(h => obj[h] ?? '');
+  const row     = headers.map(h => safeCellValue_(obj[h] ?? ''));
   sheet.appendRow(row);
 }
 
@@ -76,7 +84,7 @@ function updateRowWhere(sheetName, matchCol, matchVal, updates) {
     if (String(data[r][colIdx]) === String(matchVal)) {
       Object.keys(updates).forEach(key => {
         const ci = headers.indexOf(key);
-        if (ci !== -1) sheet.getRange(r + 1, ci + 1).setValue(updates[key]);
+        if (ci !== -1) sheet.getRange(r + 1, ci + 1).setValue(safeCellValue_(updates[key]));
       });
       return true;
     }
@@ -148,11 +156,11 @@ function setupDatabase() {
   const settingsSheet = ss.getSheetByName('Settings');
   if (settingsSheet.getLastRow() < 2) {
     settingsSheet.appendRow([
-      'SETTING-001','Dr. Bhawesh Bharti','Dental Surgeon','Dental Clinic & Oral Care','10',
+      'SETTING-001','Dr. Bhawesh Bharti','Dental Surgeon','Dental Clinic & Oral Care','26',
       'Dr. Bhawesh Bharti is a trusted Dental Surgeon at Darbhanga Dental Clinic, Benta, Laheriasarai, Darbhanga.','',
       'Darbhanga Dental Clinic','Infront of Vikky Complex, Hospital Road, Benta, Laheriasarai, Darbhanga, Bihar 846001',
       'https://maps.app.goo.gl/UXomprEmkLKMuHke9',
-      '+91 94314 03206','darbhangadentalclinic@gmail.com','',
+      "'+91 94314 03206",'darbhangadentalclinic@gmail.com','',
       '300','09:00','20:00','Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
       '919431403206','true','true','#2563eb','09:00','13:00','16:00','20:00','15',
       new Date().toISOString(),

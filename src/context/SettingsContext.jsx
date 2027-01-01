@@ -8,7 +8,7 @@ export const DEMO_SETTINGS = {
   doctor_name:      'Dr. Bhawesh Bharti',
   qualification:    'Dental Surgeon',
   specialization:   'Dental Clinic & Oral Care',
-  experience:       '10',
+  experience:       '26',
   about:            'Dr. Bhawesh Bharti is a trusted Dental Surgeon at Darbhanga Dental Clinic (दरभंगा डेंटल क्लिनिक), Benta, Laheriasarai, Darbhanga. Rated 4.9★ across 850+ Google reviews for gentle, honest care including Root Canal Treatment (RCT), Zirconia crowns, extractions, bridge work, and orthodontic treatment.',
   profile_image:    '/doctor-profile.jpg',
   clinic_name:      'Darbhanga Dental Clinic',
@@ -49,12 +49,14 @@ export function SettingsProvider({ children }) {
       .then((data) => {
         const raw = data.settings || {};
         const isPlaceholder = !raw.doctor_name || raw.doctor_name === 'Doctor Name' || raw.clinic_name === 'My Clinic';
+        const invalidPhone = !raw.clinic_phone || String(raw.clinic_phone).startsWith('#');
         setSettings(
           isPlaceholder
             ? DEMO_SETTINGS
             : {
                 ...DEMO_SETTINGS,
                 ...raw,
+                clinic_phone: invalidPhone ? DEMO_SETTINGS.clinic_phone : raw.clinic_phone,
                 logo_url: raw.logo_url || DEMO_SETTINGS.logo_url,
                 profile_image: raw.profile_image || DEMO_SETTINGS.profile_image,
               }
