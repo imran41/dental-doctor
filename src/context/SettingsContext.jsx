@@ -9,7 +9,7 @@ export const DEMO_SETTINGS = {
   qualification:    'Dental Surgeon',
   specialization:   'Dental Clinic & Oral Care',
   experience:       '26',
-  about:            'Dr. Bhawesh Bharti is a trusted Dental Surgeon at Darbhanga Dental Clinic (दरभंगा डेंटल क्लिनिक), Benta, Hospital Road, Laheriasarai, Darbhanga. Rated 4.9★ across 850+ Google reviews for gentle, honest care including Root Canal Treatment (RCT), Zirconia crowns, extractions, bridge work, and orthodontic treatment.',
+  about:            'Dr. Bhawesh Bharti is a trusted Dental Surgeon at Darbhanga Dental Clinic (दरभंगा डेंटल क्लिनिक), Benta, Laheriasarai, Darbhanga. Rated 4.9★ across 850+ Google reviews for gentle, honest care including Root Canal Treatment (RCT), Zirconia crowns, extractions, bridge work, and orthodontic treatment.',
   profile_image:    '/doctor-profile.jpg',
   clinic_name:      'Darbhanga Dental Clinic',
   clinic_address:   'Infront of Vikky Complex, Hospital Road, Benta, Laheriasarai, Darbhanga, Bihar 846001',
