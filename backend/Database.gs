@@ -161,7 +161,7 @@ function setupDatabase() {
       'Darbhanga Dental Clinic','Infront of Vikky Complex, Hospital Road, Benta, Laheriasarai, Darbhanga, Bihar 846001',
       'https://maps.app.goo.gl/UXomprEmkLKMuHke9',
       "'+91 94314 03206",'darbhangadentalclinic@gmail.com','',
-      '300','09:00','20:00','Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
+      '200','09:00','20:00','Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
       '919431403206','true','true','#2563eb','09:00','13:00','16:00','20:00','15',
       new Date().toISOString(),
     ]);

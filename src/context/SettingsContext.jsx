@@ -17,7 +17,7 @@ export const DEMO_SETTINGS = {
   clinic_phone:     '+91 94314 03206',
   clinic_email:     'darbhangadentalclinic@gmail.com',
   logo_url:         '/logo.png',
-  consultation_fee: '300',
+  consultation_fee: '200',
   opening_time:     '09:00',
   closing_time:     '20:00',
   working_days:     'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
