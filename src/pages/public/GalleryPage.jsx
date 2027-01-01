@@ -6,7 +6,7 @@ import { normalizeImageUrl } from '../../utils/formatters';
 
 // Clinic photos from Darbhanga Dental Clinic Google Maps listing
 const CLINIC_GALLERY = [
-  { image_id: '1', image_url: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7H3YppzVRMP8YcOU53xqBby7qzubMcgWQGMMDY1a5TFGCZN1e0p2FyKx-su4biNcFXIO7QOe4Shy2etFjp96Vi2ELy1TE5amX4TXMSUfO8KL0AYLlb347gtgeVeAH4DYdMgcXu=w1200', image_title: 'Darbhanga Dental Clinic', image_description: 'Dr. Bhawesh Bharti — Benta, Laheriasarai, Darbhanga' },
+  { image_id: '1', image_url: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7H3YppzVRMP8YcOU53xqBby7qzubMcgWQGMMDY1a5TFGCZN1e0p2FyKx-su4biNcFXIO7QOe4Shy2etFjp96Vi2ELy1TE5amX4TXMSUfO8KL0AYLlb347gtgeVeAH4DYdMgcXu=w1200', image_title: 'Darbhanga Dental Clinic', image_description: 'Dr. Bhawesh Bharti — Benta, Hospital Road, Laheriasarai, Darbhanga' },
   { image_id: '2', image_url: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5RlGmTOx6TUxrGIylDaINqc7qtkeb7JxJSd12DMcREU40QgqEYWMV86ZqH74y9fG0ZEDOXTqPZB-5q-Vg_hamp1Oaj_fqgMH5lIGblTe8bllsfEwnfCNBeT38ySq5Xa_8HtpA=w1200', image_title: 'Clinic Facility', image_description: 'Darbhanga Dental Clinic' },
   { image_id: '3', image_url: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7ULfdx-acdtRKizumb66egcwzcxmkolIwQbwxgioKN1-rYnoudR_qjf08hfi7u5FIC-G7nwPzXBxyA4GtlcdQ69jXGUZmTZxOw7agR2LSrID_hD_rZpzwu5nFZpJit8q6Ub0ydQ1h3EZ56=w1200', image_title: 'Treatment Room', image_description: 'Modern dental care setup' },
   { image_id: '4', image_url: 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6z0pcVg51AnNCguuGkpwnewqjPo_qnCsR0DuYQJ5bBYoSZ2tFsuyGnKL7fnPhqIoeaYkdyvjM2bmq6Pi6oeT1h5-BjMncIKnl71V0up7tZjKg0VMx2l1M2jFmoPiQOJ8dl9_Yc=w1200', image_title: 'Dental Care & Equipment', image_description: 'Darbhanga Dental Clinic' },
