@@ -157,12 +157,12 @@ function setupDatabase() {
   if (settingsSheet.getLastRow() < 2) {
     settingsSheet.appendRow([
       'SETTING-001','Dr. Bhawesh Bharti','Dental Surgeon','Dental Clinic & Oral Care','26',
-      'Dr. Bhawesh Bharti is a trusted Dental Surgeon at Darbhanga Dental Clinic, Benta, Laheriasarai, Darbhanga.','',
+      'Dr. Bhawesh Bharti is a trusted Dental Surgeon at Darbhanga Dental Clinic, Benta, Laheriasarai, Darbhanga.','/doctor-profile.jpg',
       'Darbhanga Dental Clinic','Infront of Vikky Complex, Hospital Road, Benta, Laheriasarai, Darbhanga, Bihar 846001',
       'https://maps.app.goo.gl/UXomprEmkLKMuHke9',
-      "'+91 94314 03206",'darbhangadentalclinic@gmail.com','',
-      '200','09:00','20:00','Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
-      '919431403206','true','true','#2563eb','09:00','13:00','16:00','20:00','15',
+      "'+91 94314 03206",'darbhangadentalclinic@gmail.com','/logo.png',
+      '200','09:00','19:00','Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
+      '919431403206','true','true','#2563eb','09:00','13:00','13:00','19:00','15',
       new Date().toISOString(),
     ]);
   }

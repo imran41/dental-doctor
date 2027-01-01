@@ -19,7 +19,7 @@ export const DEMO_SETTINGS = {
   logo_url:         '/logo.png',
   consultation_fee: '200',
   opening_time:     '09:00',
-  closing_time:     '20:00',
+  closing_time:     '19:00',
   working_days:     'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday',
   whatsapp_number:  '919431403206',
   booking_enabled:  'true',
@@ -27,8 +27,8 @@ export const DEMO_SETTINGS = {
   theme_color:      '#028090',
   morning_start:    '09:00',
   morning_end:      '13:00',
-  evening_start:    '16:00',
-  evening_end:      '20:00',
+  evening_start:    '13:00',
+  evening_end:      '19:00',
   slot_duration:    '15',
 };
 

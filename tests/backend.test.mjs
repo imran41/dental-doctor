@@ -338,13 +338,13 @@ test('Appointments: createAppointment positive, duplicate, past date, invalid mo
   });
   assert.equal(nonWork.success, false);
 
-  // Negative: outside session hours (14:00 lunch break)
+  // Negative: outside session hours (20:00 after 19:00 closing)
   const outside = callPost({
     action: 'createAppointment',
     patient_name: 'Suresh',
     patient_phone: '9876543211',
     appointment_date: monday,
-    appointment_time: '14:00',
+    appointment_time: '20:00',
   });
   assert.equal(outside.success, false);
 
